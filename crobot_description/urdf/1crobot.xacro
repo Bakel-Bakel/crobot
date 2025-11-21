@@ -1,0 +1,165 @@
+<?xml version="1.0" ?>
+<robot name="crobot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Start GZ or Ignition depending on ROS 2 Version -->
+  <xacro:arg name="is_ignition" default="true"/>
+
+  <!-- Load Simulated or Real Hardware Interfaces -->
+  <xacro:arg name="is_sim" default="true"/>
+
+
+<xacro:include filename="$(find crobot_description)/urdf/materials.xacro" />
+  <!-- Include Gazebo Parameters -->
+  <xacro:include filename="$(find crobot_description)/urdf/crobot_gazebo.xacro" />
+
+  <!-- Include ros2_control Plugins -->
+  <xacro:include filename="$(find crobot_description)/urdf/crobot_ros2_control.xacro" />
+
+  <link name="base_footprint"/>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.000236554559887974 0.002457792282185661 -0.0010136836942313792" rpy="0 0 0"/>
+    <mass value="0.854142158543627787"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/base_link.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/base_link.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link" />
+    <origin xyz="0 0 0.025" rpy="0 0 0"/>
+  </joint>
+
+<link name="right_wheel_link">
+  <inertial>
+    <origin xyz="-0.00736662372967044 -0.00021832261470059995 0.0009879802808844308" rpy="0 0 0"/>
+    <mass value="5.160937315001521e-02"/>
+      <inertia ixx="2.2124416e-02" ixy="-1.2294101e-04" ixz="3.4938785e-04"
+               iyy="2.1193702e-02" iyz="-5.0120904e-05"
+               izz="2.0064271e-02" />
+  </inertial>
+  <visual>
+    <origin xyz="0.048 -0.01 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/left_wheel_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.048 0.047 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/left_wheel_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_link">
+  <inertial>
+    <origin xyz="0.0005333762703295664 -0.00021832261469666983 0.0009879802808883571" rpy="0 0 0"/>
+    <mass value="5.160937315001521e-02"/>
+          <inertia ixx="1.8792911368909E-05"  ixy="3.31256392204584E-10" ixz="-1.14082001662767E-08"
+               iyy="3.11510738759073E-05" iyz="-3.60499245082192E-10"
+               izz="1.88266886146847E-05" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.06 -0.016 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/left_wheel_2.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0.047 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/left_wheel_2.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_link">
+  <inertial>
+    <origin xyz="-0.0039009891486266636 0.0010495041231507176 0.003401997841543268" rpy="0 0 0"/>
+    <mass value="0.00036745260354121103"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/Lidar_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    <geometry>
+      <mesh filename="package://crobot_description/meshes/Lidar_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="imu_link">
+    <inertial>
+      <origin xyz="-0.00552433659106688 0.000168210391520346 0.000514000497342681" rpy="0 0 0" />
+      <mass value="0.000528415362211671" />
+      <inertia ixx="1.46176048428261E-08" ixy="1.40015117949421E-10" ixz="-1.99633872937403E-12"
+               iyy="8.59662482954888E-09" iyz="7.52375112767959E-12"
+               izz="2.30279421279312E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://crobot_description/meshes/imu_link.STL" />
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://crobot_description/meshes/imu_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+<joint name="right_wheel_joint" type="continuous">
+  <origin xyz="-0.048 0.047 0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_link"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="left_wheel_joint" type="continuous">
+  <origin xyz="0.048 0.047 0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_link"/>
+  <axis xyz="1.0 0.0 0.0"/>
+</joint>
+
+<joint name="lidar_joint" type="fixed">
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_link"/>
+</joint>
+
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0 0 0.0698986241758014" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+
+</robot>
